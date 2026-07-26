@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Isabel National Comprehensive School</title>
+
+    <link rel="icon" type="image/png" href="INCS Logo.png">
+
+    <style>
+        /* =========================
+           GLOBAL SETTINGS
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #1f2937;
+        }
+
+
+        /* =========================
+           NAVIGATION BAR
+        ========================== */
+
+        nav {
+            width: 100%;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: #ffffff;
+
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+
+            object-fit: contain;
+
+            border-radius: 10px;
+        }
+
+
+        .brand-text h3 {
+            color: #166534;
+            font-size: 18px;
+        }
+
+
+        .brand-text span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+            color: #16a34a;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            min-height: 520px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 80px 7%;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(6, 78, 59, 0.95),
+                    rgba(22, 101, 52, 0.88)),
+                url("background.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+
+        .hero-label {
+            display: inline-block;
+
+            padding: 8px 15px;
+
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+
+            line-height: 1.05;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero h1 span {
+            color: #86efac;
+        }
+
+
+        .hero p {
+            max-width: 600px;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            color: #dcfce7;
+
+            margin-bottom: 30px;
+        }
+
+
+        .hero-button {
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: white;
+
+            color: #166534;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* =========================
+           SECTION SETTINGS
+        ========================== */
+
+        section {
+            padding: 90px 7%;
+        }
+
+
+        .section-header {
+            text-align: center;
+
+            max-width: 650px;
+
+            margin: 0 auto 50px;
+        }
+
+
+        .section-tag {
+            color: #16a34a;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .section-header h2 {
+            font-size: 38px;
+
+            color: #14532d;
+
+            margin-bottom: 15px;
+        }
+
+
+        .section-header p {
+            color: #6b7280;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           HYPERLINK CARDS
+        ========================== */
+
+        .hyperlink-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+
+        .hyperlink-card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 40px;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.05);
+
+            transition: 0.35s;
+        }
+
+
+        .hyperlink-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 45px rgba(22, 101, 52, 0.15);
+
+            border-color: #86efac;
+        }
+
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            border-radius: 14px;
+
+            font-size: 27px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hyperlink-card h3 {
+            color: #14532d;
+
+            font-size: 24px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .hyperlink-card p {
+            color: #6b7280;
+
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           SCHOOL LOGO
+        ========================== */
+
+        .logo-container {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 220px;
+
+            background: #f0fdf4;
+
+            border-radius: 14px;
+        }
+
+
+        .school-logo {
+            width: 160px;
+
+            height: 160px;
+
+            object-fit: contain;
+
+            transition: 0.3s;
+        }
+
+
+        .school-logo:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           EMAIL BUTTON
+        ========================== */
+
+        .email-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 14px 22px;
+
+            background: #15803d;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .email-button:hover {
+            background: #166534;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 20px rgba(21, 128, 61, 0.3);
+        }
+
+
+        /* =========================
+           LABORATORY CHALLENGE
+        ========================== */
+
+        .challenge-section {
+            background: #ecfdf5;
+        }
+
+
+        .challenge-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+
+        .challenge-card {
+            background: white;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            border-radius: 16px;
+
+            border: 1px solid #d1fae5;
+
+            transition: 0.35s;
+        }
+
+
+        .challenge-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 15px 35px rgba(22, 101, 52, 0.12);
+        }
+
+
+        .challenge-card a {
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+
+        .challenge-image {
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: contain;
+
+            padding: 15px;
+
+            background: #f0fdf4;
+
+            border-radius: 20px;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s;
+        }
+
+
+        .challenge-card:hover .challenge-image {
+            transform: scale(1.08);
+        }
+
+
+        .challenge-card h3 {
+            color: #14532d;
+
+            margin-bottom: 10px;
+        }
+
+
+        .challenge-card p {
+            font-size: 14px;
+
+            color: #6b7280;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           INFO BANNER
+        ========================== */
+
+        .info-banner {
+            max-width: 1000px;
+
+            margin: 70px auto 0;
+
+            padding: 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            background: #14532d;
+
+            color: white;
+
+            border-radius: 16px;
+        }
+
+
+        .info-banner h3 {
+            margin-bottom: 8px;
+        }
+
+
+        .info-banner p {
+            color: #bbf7d0;
+
+            font-size: 14px;
+        }
+
+
+        .info-badge {
+            padding: 12px 18px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 8px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #052e16;
+
+            color: white;
+
+            padding: 50px 7% 25px;
+        }
+
+
+        .footer-content {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 40px;
+
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+
+        .footer-brand h3 {
+            margin-bottom: 10px;
+        }
+
+
+        .footer-brand p {
+            color: #a7f3d0;
+
+            font-size: 14px;
+
+            max-width: 400px;
+
+            line-height: 1.7;
+        }
+
+
+        .footer-links h4 {
+            margin-bottom: 15px;
+        }
+
+
+        .footer-links a {
+            display: block;
+
+            color: #a7f3d0;
+
+            text-decoration: none;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+        }
+
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+
+        .copyright {
+            text-align: center;
+
+            margin-top: 40px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            font-size: 12px;
+
+            color: #86efac;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+
+            .hyperlink-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .challenge-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-banner {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+        }
+
+        .info-badge {
+            display: inline-block;
+            padding: 12px 18px;
+
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 8px;
+
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+
+            transition: 0.3s ease;
+        }
+
+        .info-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav>
+
+        <div class="brand">
+
+            <img src="INCS Logo.png" alt="School Logo">
+
+            <div class="brand-text">
+
+                <h3>Isabel National Comprehensive School Webpage</h3>
+
+                <span>Learning • Technology • Innovation</span>
+
+            </div>
+
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#hyperlinks">Hyperlinks</a>
+            </li>
+
+            <li>
+                <a href="#challenge">Challenge</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                LABORATORY EXERCISE NO. 4
+            </span>
+
+
+            <h1>
+                Image & Email
+                <span>Hyperlinks</span>
+            </h1>
+
+
+            <p>
+                Welcome to our digital learning hub.
+                This webpage demonstrates how image hyperlinks
+                and email hyperlinks can be integrated into a
+                modern and professional website using HTML.
+            </p>
+
+
+            <a href="#hyperlinks" class="hero-button">
+
+                Explore Hyperlinks →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         HYPERLINK SECTION
+    ========================== -->
+
+    <section id="hyperlinks">
+
+        <div class="section-header">
+
+            <div class="section-tag">
+                Laboratory Activity
+            </div>
+
+
+            <h2>
+                Interactive Hyperlinks
+            </h2>
+
+
+            <p>
+                Explore the examples below to experience
+                image-based navigation and email hyperlinks.
+            </p>
+
+        </div>
+
+
+
+        <div class="hyperlink-grid">
+
+
+            <!-- IMAGE HYPERLINK -->
+
+            <div class="hyperlink-card">
+
+                <div class="card-icon">
+                    🏫
+                </div>
+
+
+                <h3>
+                    School Navigation
+                </h3>
+
+
+                <p>
+                    Click the school logo to navigate
+                    back to the main school homepage.
+                    This demonstrates an image hyperlink.
+                </p>
+
+
+                <div class="logo-container">
+
+                    <a href="Week7_LAS4.html" target="_blank">
+
+                        <img src="INCS Logo.png" alt="School Logo" class="school-logo">
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- EMAIL HYPERLINK -->
+
+            <div class="hyperlink-card">
+
+                <div class="card-icon">
+                    ✉
+                </div>
+
+                <h3>
+                    Contact Your Teacher
+                </h3>
+
+                <p>
+                    Need assistance? Click the button below
+                    to open your email application and send
+                    a message directly to your teacher.
+                </p>
+
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=nestor.luna@deped.gov.ph&su=Successful%20Hyperlink%20Activity&body=From%3A%20Kyle%20Kristoff%20G.%20Isotto%20-%2012%20Onion%0A%0AGood%20day%20Sir%2FMam%2C%0A%0AThis%20is%20to%20confirm%20that%20the%20email%20hyperlink%20on%20my%20webpage%20is%20working%20successfully.%0A%0AThe%20hyperlink%20was%20tested%20and%20successfully%20opened%20the%20Gmail%20Compose%20window.%0A%0AThank%20you."
+                    target="_blank" class="email-button">
+
+                    ✉ Email Your Teacher
+
+                </a>
+
+            </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LABORATORY CHALLENGE
+    ========================== -->
+
+    <section class="challenge-section" id="challenge">
+
+
+        <div class="section-header">
+
+            <div class="section-tag">
+                VI. Laboratory Challenge
+            </div>
+
+
+            <h2>
+                Expand Your Hyperlinks
+            </h2>
+
+
+            <p>
+                Modify the webpage by adding additional
+                image hyperlinks. Click the icons below
+                to test each hyperlink.
+            </p>
+
+        </div>
+
+
+
+        <div class="challenge-grid">
+
+
+            <!-- SCHOOL LOGO -->
+
+            <div class="challenge-card">
+
+                <a href="Week7_LAS4.html" target="_blank">
+
+                    <img src="INCS Logo.png" alt="School Logo" class="challenge-image">
+
+
+                    <h3>
+                        School Logo
+                    </h3>
+
+
+                    <p>
+                        Click to navigate back
+                        to the school homepage.
+                    </p>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- FACEBOOK -->
+
+            <div class="challenge-card">
+
+                <a href="https://www.facebook.com/profile.php?id=100063928332045" target="_blank">
+
+                    <img src="Facebook Logo.png" alt="Facebook Icon" class="challenge-image">
+
+
+                    <h3>
+                        Facebook
+                    </h3>
+
+
+                    <p>
+                        Click the Facebook icon
+                        to visit Facebook.
+                    </p>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- GMAIL -->
+
+            <div class="challenge-card">
+
+                <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=nestor.luna@deped.gov.ph&su=Successful%20Hyperlink%20Activity&body=From%3A%20Kyle%20Kristoff%20G.%20Isotto%20-%2012%20Onion%0A%0AGood%20day%20Sir%2FMam%2C%0A%0AThis%20is%20to%20confirm%20that%20the%20email%20hyperlink%20on%20my%20webpage%20is%20working%20successfully.%0A%0AThe%20hyperlink%20was%20tested%20and%20successfully%20opened%20the%20Gmail%20Compose%20window.%0A%0AThank%20you."
+                    target="_blank">
+
+                    <img src="Gmail Logo.png" alt="Gmail Icon" class="challenge-image">
+
+
+                    <h3>
+                        Gmail
+                    </h3>
+
+
+                    <p>
+                        Click the Gmail icon
+                        to send an email.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INFO BANNER -->
+
+        <div class="info-banner">
+
+            <div>
+
+                <h3>
+                    Ready to Explore?
+                </h3>
+
+                <p>
+                    Test each hyperlink and observe
+                    how different types of links work.
+                </p>
+
+            </div>
+
+            <a href="#hyperlinks" class="info-badge">
+                Explore Hyperlinks →
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer id="contact">
+
+        <div class="footer-content">
+
+
+            <div class="footer-brand">
+
+                <h3>
+                    Isabel National Comprehensive School Webpage
+                </h3>
+
+
+                <p>
+                    A student-created webpage demonstrating
+                    the use of image and email hyperlinks
+                    in modern web development.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Quick Links
+                </h4>
+
+
+                <a href="#home">
+                    Home
+                </a>
+
+
+                <a href="#hyperlinks">
+                    Hyperlinks
+                </a>
+
+
+                <a href="#challenge">
+                    Laboratory Challenge
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Isabel National Comprehensive School. All rights reserved.
+            | Laboratory Exercise No. 4
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
